@@ -1,0 +1,78 @@
+/* Estilos personalizados para o Swagger UI em português */
+
+/* Melhorando a aparência das "pills" de permissão */
+.swagger-ui .opblock .opblock-summary-description span {
+    background-color: #007bff !important;
+    color: white !important;
+    padding: 2px 8px !important;
+    border-radius: 12px !important;
+    font-size: 0.75em !important;
+    margin-right: 4px !important;
+    display: inline-block !important;
+}
+
+/* Melhorando a aparência do título da API */
+.swagger-ui .info .title {
+    color: #1f4e79 !important;
+    font-weight: bold !important;
+}
+
+/* Melhorando a aparência da descrição da API */
+.swagger-ui .info .description {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+}
+
+/* Personalizando as cores dos métodos HTTP */
+.swagger-ui .opblock.opblock-post {
+    border-color: #49cc90 !important;
+    background: rgba(73, 204, 144, 0.1) !important;
+}
+
+.swagger-ui .opblock.opblock-get {
+    border-color: #61affe !important;
+    background: rgba(97, 175, 254, 0.1) !important;
+}
+
+.swagger-ui .opblock.opblock-put {
+    border-color: #fca130 !important;
+    background: rgba(252, 161, 48, 0.1) !important;
+}
+
+.swagger-ui .opblock.opblock-delete {
+    border-color: #f93e3e !important;
+    background: rgba(249, 62, 62, 0.1) !important;
+}
+
+/* Melhorando a aparência dos códigos de resposta */
+.swagger-ui .responses-inner h4 {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+.swagger-ui .response-col_status {
+    font-weight: bold !important;
+}
+
+/* Personalizando o botão "Try it out" */
+.swagger-ui .btn.try-out__btn {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+}
+
+.swagger-ui .btn.try-out__btn:hover {
+    background-color: #0056b3 !important;
+    border-color: #0056b3 !important;
+}
+
+/* Melhorando a aparência dos parâmetros */
+.swagger-ui .parameters-col_description p {
+    margin: 0 !important;
+    font-size: 13px !important;
+}
+
+/* Personalizando os modelos/schemas */
+.swagger-ui .model .model-title {
+    color: #1f4e79 !important;
+    font-weight: 600 !important;
+}

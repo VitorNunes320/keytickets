@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/1 - Api/">
+    <Project Path="TaskAPI/TaskAPI.csproj" />
+  </Folder>
+  <Folder Name="/2 - AppService/">
+    <Project Path="AppService/AppService.csproj" />
+  </Folder>
+  <Folder Name="/3 - Domain/">
+    <Project Path="Domain/Domain.csproj" />
+  </Folder>
+  <Folder Name="/4 - Repository/">
+    <Project Path="Repository/Repository.csproj" />
+  </Folder>
+  <Folder Name="/5 - Infrastructure/" />
+  <Folder Name="/5 - Infrastructure/5.1 - Data/">
+    <Project Path="Data/Data.csproj" />
+  </Folder>
+  <Folder Name="/5 - Infrastructure/5.2 - CrossCutting/">
+    <Project Path="CrossCutting/CrossCutting.csproj" />
+  </Folder>
+  <Project Path="Tests/Tests.csproj" />
+</Solution>

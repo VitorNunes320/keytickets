@@ -1,0 +1,91 @@
+name: keytickets
+
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: TaskAPI/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Database__Host: postgres
+      Database__Name: ${DB_NAME:-keytickets}
+      Database__User: ${DB_USER:-keytickets}
+      Database__Password: ${DB_PASSWORD:?Configure DB_PASSWORD in .env}
+      Jwt__Key: ${JWT_KEY:?Configure JWT_KEY in .env}
+      Jwt__Issuer: ${JWT_ISSUER:-KeyTicketsAPI}
+      Jwt__Audience: ${JWT_AUDIENCE:-KeyTicketsUser}
+      RootUser__Name: ${ROOTUSER_NAME:-Admin}
+      RootUser__Email: ${ROOTUSER_EMAIL:?Configure ROOTUSER_EMAIL in .env}
+      RootUser__Password: ${ROOTUSER_PASSWORD:?Configure ROOTUSER_PASSWORD in .env}
+      CorsOrigins__0: ${FRONTEND_URL:?Configure FRONTEND_URL in .env}
+      ReverseProxy__KnownNetworks__0: ${DOCKER_SUBNET:-172.30.82.0/24}
+      Storage__BasePath: /app/uploads
+      GoogleCloud__LoggingEnabled: "false"
+      Swagger__Enabled: ${SWAGGER_ENABLED:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/uploads
+    networks: [app]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8082}:8080"
+    environment:
+      API_UPSTREAM: http://api:8080
+      NGINX_ENVSUBST_FILTER: ^API_UPSTREAM$
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [app]
+    read_only: true
+    tmpfs: [/tmp, /etc/nginx/conf.d]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging: *logging
+
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ${DB_NAME:-keytickets}
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?Configure DB_ADMIN_PASSWORD in .env}
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      APP_DB_USER: ${DB_USER:-keytickets}
+      APP_DB_PASSWORD: ${DB_PASSWORD:?Configure DB_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./backend/deploy/postgres-init.sh:/docker-entrypoint-initdb.d/10-app-user.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U postgres -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks: [app]
+    logging: *logging
+
+volumes:
+  uploads:
+  postgres_data:
+
+networks:
+  app:
+    ipam:
+      config:
+        - subnet: ${DOCKER_SUBNET:-172.30.82.0/24}
