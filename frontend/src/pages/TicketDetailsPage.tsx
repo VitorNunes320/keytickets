@@ -179,14 +179,15 @@ export default function TicketDetailsPage() {
     return () => { active = false; };
   }, [id, accessToken]);
 
-  // History
+  // History (always query using resolved ticket UUID so /tickets/TCK-XXXXX routes also load history)
+  const resolvedTicketId = ticket?.id;
   const loadHistory = useCallback(async () => {
-    if (!id || !accessToken) return;
+    if (!resolvedTicketId || !accessToken) return;
     setHistoryLoading(true);
     try {
       const rawBase = (import.meta.env.VITE_API_URL as string | undefined) || '';
       const base = rawBase.replace(/\/$/, '');
-      const url = /\/api$/i.test(base) ? `${base}/TicketHistory?ticketId=${id}&page=1&pageSize=20` : `${base}/api/TicketHistory?ticketId=${id}&page=1&pageSize=20`;
+      const url = /\/api$/i.test(base) ? `${base}/TicketHistory?ticketId=${resolvedTicketId}&page=1&pageSize=20` : `${base}/api/TicketHistory?ticketId=${resolvedTicketId}&page=1&pageSize=20`;
       const res = await fetch(url, { headers: { Authorization: `Bearer ${accessToken}` } });
       if (res.ok) {
         const json = await res.json();
@@ -196,7 +197,7 @@ export default function TicketDetailsPage() {
     } catch {
       // silent
     } finally { setHistoryLoading(false); }
-  }, [id, accessToken]);
+  }, [resolvedTicketId, accessToken]);
   useEffect(() => { loadHistory(); }, [loadHistory]);
 
   // (preview & text loading moved to AttachmentViewer component)
@@ -337,7 +338,7 @@ export default function TicketDetailsPage() {
 
                 {/* Anexos (refatorado em componente) */}
                 {id && accessToken && (
-                  <AttachmentViewer ticketId={id} token={accessToken} apiBase={(import.meta.env.VITE_API_URL as string || '').replace(/\/$/, '')} />
+                  <AttachmentViewer ticketId={ticket.id} token={accessToken} apiBase={(import.meta.env.VITE_API_URL as string || '').replace(/\/$/, '')} />
                 )}
 
                 {/* Histórico */}
@@ -374,7 +375,7 @@ export default function TicketDetailsPage() {
 
                 {/* Footer actions */}
                 <div className='flex justify-end gap-3 pt-2'>
-                  <Button variant='outline' onClick={() => navigate(-1)}>Fechar</Button>
+                  <Button variant='outline' onClick={() => navigate(-1)}>Voltar</Button>
                   <Button variant='secondary' onClick={()=> setEditOpen(true)} className='gap-2'>
                     <Pencil className='h-4 w-4'/> Editar
                   </Button>
@@ -385,19 +386,20 @@ export default function TicketDetailsPage() {
                 <AssignUserDialog
                   open={assignOpen}
                   onOpenChange={setAssignOpen}
-                  ticketId={ticket.id}
+                  ticketId={ticket.code || ticket.id}
                   currentAssignee={assignee}
-                  onAssigned={(name) => { setAssignee(name); toast({ title: 'Atribuição atualizada' }); }}
+                  onAssigned={(name) => { setAssignee(name); toast({ title: 'Atribuição atualizada' }); loadHistory(); }}
                 />
                 <EditTicketDialog
                   open={editOpen}
                   onOpenChange={setEditOpen}
-                  ticketId={ticket.id}
+                  ticketId={ticket.code || ticket.id}
                   initial={{ title: ticket.title, description: ticket.description, priority: mapPriorityToUI(ticket.priority) }}
                   onUpdated={(changes) => {
                     setTicket(t => t ? { ...t, ...('title' in changes ? { title: changes.title! } : {}), ...('description' in changes ? { description: changes.description! } : {}), ...('priority' in changes ? { priority: (changes.priority === 'low' ? 'Low' : changes.priority === 'high' ? 'High' : changes.priority === 'urgent' ? 'Urgent' : 'Medium') } : {}), updatedAt: changes.lastUpdate || t.updatedAt } : t);
                     if(changes.title || changes.description || changes.priority){
                       toast({ title: 'Ticket atualizado' });
+                      loadHistory();
                     }
                   }}
                 />

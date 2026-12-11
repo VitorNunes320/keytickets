@@ -3,6 +3,7 @@ import { apiBaseUrl, isApiRequest, safeAttachmentUrl } from './api-security';
 
 describe('api-security', () => {
   beforeEach(() => {
+    vi.stubEnv('VITE_API_URL', '/api');
     vi.stubGlobal('window', {
       location: {
         origin: 'https://tickets.example.com',
@@ -14,6 +15,7 @@ describe('api-security', () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
   });
 
   it('resolves relative /api base URL against current origin', () => {

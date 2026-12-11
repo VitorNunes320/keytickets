@@ -1,18 +1,20 @@
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
+type NormalizedPriority = "low" | "medium" | "high" | "urgent";
+
 interface PriorityBadgeProps {
-  priority: "low" | "medium" | "high" | "urgent";
+  priority: string;
   className?: string;
 }
 
-const priorityConfig = {
+const priorityConfig: Record<NormalizedPriority, { label: string; className: string }> = {
   low: {
     label: "Baixa",
     className: "bg-status-closed-bg text-status-closed border-status-closed/20",
   },
   medium: {
-    label: "Média", 
+    label: "Média",
     className: "bg-status-progress-bg text-status-progress border-status-progress/20",
   },
   high: {
@@ -25,12 +27,25 @@ const priorityConfig = {
   },
 };
 
+function normalizePriority(raw?: string | null): NormalizedPriority {
+  switch ((raw || "").toLowerCase()) {
+    case "low":
+      return "low";
+    case "high":
+      return "high";
+    case "urgent":
+      return "urgent";
+    default:
+      return "medium";
+  }
+}
+
 export function PriorityBadge({ priority, className }: PriorityBadgeProps) {
-  const config = priorityConfig[priority];
-  
+  const config = priorityConfig[normalizePriority(priority)];
+
   return (
-    <Badge 
-      variant="outline" 
+    <Badge
+      variant="outline"
       className={cn(config.className, className)}
     >
       {config.label}

@@ -39,7 +39,7 @@ const LoginPage: React.FC = () => {
     <div className='min-h-screen flex items-center justify-center bg-background p-4'>
       <div className='w-full max-w-sm space-y-6'>
         <div className='text-center space-y-1'>
-          <h1 className='text-2xl font-bold'>Portal de Tarefas</h1>
+          <h1 className='text-2xl font-bold'>KeyTickets</h1>
           <p className='text-sm text-muted-foreground'>Acesse com suas credenciais</p>
         </div>
         <Form {...form}>
@@ -67,7 +67,7 @@ const LoginPage: React.FC = () => {
             </Button>
           </form>
         </Form>
-        <p className='text-xs text-center text-muted-foreground'>© {new Date().getFullYear()} Portal de Tarefas</p>
+        <p className='text-xs text-center text-muted-foreground'>© {new Date().getFullYear()} KeyTickets</p>
       </div>
     </div>
   );

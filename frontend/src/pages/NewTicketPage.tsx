@@ -199,7 +199,7 @@ export default function NewTicketPage() {
         const errors = attachments.filter(a => a.status==='error').length;
         toast({ title:'Upload de anexos', description: errors? `${attachments.length-errors} enviado(s), ${errors} falhou(aram)` : `${attachments.length} arquivo(s) anexado(s)`, variant: errors? 'destructive':'default' });
       }
-      navigate(`/tickets/${data?.code || createdId}`);
+      navigate(`/tickets/${createdId}`);
     } catch (e) {
       toast({ title: "Erro", description: "Erro de rede ao criar o ticket", variant: "destructive" });
     } finally {

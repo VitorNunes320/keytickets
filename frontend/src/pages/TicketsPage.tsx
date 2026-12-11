@@ -151,7 +151,8 @@ export default function TicketsPage() {
     if (debouncedSearch) params.set('search', debouncedSearch);
     if (statusFilter !== 'all') { const map: Record<string,string> = { open:'Open', progress:'InProgress', resolved:'Resolved', closed:'Closed' }; params.set('status', map[statusFilter]); }
     if (priorityFilter !== 'all') { const map: Record<string,string> = { low:'Low', medium:'Medium', high:'High', urgent:'Urgent' }; params.set('priority', map[priorityFilter]); }
-  if (assignedToEmail) params.set('assignedToEmail', assignedToEmail);
+    if (assigneeSelected?.id) params.set('assignedToAccountId', String(assigneeSelected.id));
+    else if (assignedToEmail) params.set('assignedToEmail', assignedToEmail);
     if (page !== 1) params.set('page', String(page));
     if (pageSize !== 20) params.set('pageSize', String(pageSize));
     const qs = params.toString();
@@ -191,7 +192,8 @@ export default function TicketsPage() {
       const map: Record<string,string> = { low:'Low', medium:'Medium', high:'High', urgent:'Urgent' };
       params.set('priority', map[priorityFilter]);
     }
-  if (assignedToEmail) params.set('assignedToEmail', assignedToEmail);
+    if (assigneeSelected?.id) params.set('assignedToAccountId', String(assigneeSelected.id));
+    else if (assignedToEmail) params.set('assignedToEmail', assignedToEmail);
     params.set('page', page.toString());
     params.set('pageSize', pageSize.toString());
     const qs = params.toString();
@@ -234,10 +236,10 @@ export default function TicketsPage() {
       }
     })();
     return () => { active = false; };
-  }, [accessToken, debouncedSearch, statusFilter, priorityFilter, assignedToEmail, page, pageSize]);
+  }, [accessToken, debouncedSearch, statusFilter, priorityFilter, assignedToEmail, assigneeSelected, page, pageSize]);
 
   // Reset page when filters/search change
-  useEffect(() => { setPage(1); }, [debouncedSearch, statusFilter, priorityFilter, assignedToEmail]);
+  useEffect(() => { setPage(1); }, [debouncedSearch, statusFilter, priorityFilter, assignedToEmail, assigneeSelected]);
   return (
     <SidebarProvider>
       <div className="min-h-screen flex w-full bg-background">
@@ -255,7 +257,7 @@ export default function TicketsPage() {
                   </p>
                 </div>
               </div>
-              <Button className="gap-2">
+              <Button className="gap-2" onClick={() => navigate('/tickets/new')}>
                 <PlusCircle className="h-4 w-4" />
                 Novo Ticket
               </Button>
@@ -301,7 +303,7 @@ export default function TicketsPage() {
                 <PopoverTrigger asChild>
                   <Button variant="outline" className={cn('w-full sm:w-56 justify-between', !assigneeSelected && 'text-muted-foreground')}>
                     {assigneeSelected
-                      ? (assigneeSelected.name ? `${assigneeSelected.name} (${assigneeSelected.email})` : assigneeSelected.email)
+                      ? (assigneeSelected.name ? (assigneeSelected.email ? `${assigneeSelected.name} (${assigneeSelected.email})` : assigneeSelected.name) : (assigneeSelected.email || `#${assigneeSelected.id}`))
                       : (assignedToEmail ? assignedToEmail : 'Responsável')}
                     <ChevronsUpDown className="h-4 w-4 opacity-50" />
                   </Button>
@@ -318,11 +320,12 @@ export default function TicketsPage() {
                           </CommandItem>
                         )}
                         {assigneeUsers.map(u => {
-                          const label = u.email || String(u.id);
+                          const display = u.name ? (u.email ? `${u.name} (${u.email})` : u.name) : (u.email || String(u.id));
+                          const isSelected = assigneeSelected?.id === u.id || (!!assignedToEmail && !!u.email && assignedToEmail.toLowerCase() === u.email.toLowerCase());
                           return (
-                            <CommandItem key={u.id} value={label} onSelect={() => { setAssignedToEmail(u.email || null); setAssigneeSelected(u); setAssigneePopoverOpen(false); }} className="flex items-center justify-between">
-                              <span>{u.name ? `${u.name} (${u.email})` : label}</span>
-                              {assignedToEmail && (assignedToEmail.toLowerCase() === (u.email || '').toLowerCase()) && <Check className="h-4 w-4 text-primary" />}
+                            <CommandItem key={u.id} value={String(u.id)} onSelect={() => { setAssignedToEmail(u.email || null); setAssigneeSelected(u); setAssigneePopoverOpen(false); }} className="flex items-center justify-between">
+                              <span>{display}</span>
+                              {isSelected && <Check className="h-4 w-4 text-primary" />}
                             </CommandItem>
                           );
                         })}
@@ -343,7 +346,7 @@ export default function TicketsPage() {
             <div className="bg-card rounded-lg border p-6 min-h-[300px]">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-lg font-semibold">
-                  {loading ? 'Carregando...' : `${total} tickets encontrados`}
+                  {loading ? 'Carregando...' : `${total} ${total === 1 ? 'ticket encontrado' : 'tickets encontrados'}`}
                 </h2>
               </div>
               {error && (
