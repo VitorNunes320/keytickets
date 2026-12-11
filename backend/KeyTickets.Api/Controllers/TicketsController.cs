@@ -72,8 +72,8 @@ namespace KeyTickets.Api.Controllers
                 Priority = priority,
                 AssignedToAccountId = assignedToAccountId,
                 AssignedToEmail = assignedToEmail,
-                Page = page,
-                PageSize = pageSize
+                Page = Math.Clamp(page, 1, 100_000),
+                PageSize = Math.Clamp(pageSize, 1, 100)
             };
             var result = await _ticketService.ListAsync(request);
             return result.ToActionResult();
@@ -97,7 +97,7 @@ namespace KeyTickets.Api.Controllers
         {
             var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
             if (!int.TryParse(userIdStr, out var accountId)) return BadRequest("Invalid user id");
-            var list = await _ticketService.ListAssignedToAsync(accountId, take);
+            var list = await _ticketService.ListAssignedToAsync(accountId, Math.Clamp(take, 1, 50));
             return Ok(list);
         }
 
@@ -165,10 +165,12 @@ namespace KeyTickets.Api.Controllers
         }
 
         /// <summary>
-        /// Soft delete de um ticket (aceita GUID ou código).
+        /// Soft delete de um ticket (aceita GUID ou código). Requer perfil admin.
         /// </summary>
+        [Authorize(Roles = "admin")]
         [HttpDelete("{identifier}")]
         [ProducesResponseType(typeof(void), 204)]
+        [ProducesResponseType(typeof(ProblemDetails), 403)]
         [ProducesResponseType(typeof(ProblemDetails), 404)]
         public async Task<IActionResult> Delete(string identifier)
         {

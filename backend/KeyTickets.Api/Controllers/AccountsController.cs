@@ -46,7 +46,8 @@ namespace KeyTickets.Api.Controllers
         [HttpGet]
         public async Task<IActionResult> List([FromQuery] string? search, [FromQuery] string? status, [FromQuery] string? role, [FromQuery] int page = 1, [FromQuery] int pageSize = 20)
         {
-            if (pageSize > 100) pageSize = 100; // hard cap
+            page = Math.Clamp(page, 1, 100_000);
+            pageSize = Math.Clamp(pageSize, 1, 100);
             // Accept UI alias "usuario" as equivalent to "customer" to keep backward compatibility
             if (!string.IsNullOrWhiteSpace(role))
             {

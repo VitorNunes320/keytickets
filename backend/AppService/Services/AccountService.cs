@@ -99,6 +99,8 @@ namespace AppService.Services
         {
             if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.Password) || string.IsNullOrWhiteSpace(request.Name))
                 return AppResult<AccountDetailResponse>.Fail("Nome, email e senha são obrigatórios");
+            if (request.Password.Length < 8)
+                return AppResult<AccountDetailResponse>.Fail("A senha deve conter pelo menos 8 caracteres");
             // simplistic duplicate check
             var exists = await _accountRepository.GetByEmailAsync(request.Email);
             if (exists) return AppResult<AccountDetailResponse>.Fail("Email já cadastrado");

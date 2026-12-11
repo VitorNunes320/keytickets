@@ -46,7 +46,8 @@ namespace KeyTickets.Api.Controllers
         [ProducesResponseType(typeof(ProblemDetails), 500)]
         public async Task<IActionResult> Search([FromQuery] string? q, [FromQuery] int page = 1, [FromQuery] int pageSize = 10)
         {
-            if (pageSize > 50) pageSize = 50; // hard cap
+            page = Math.Clamp(page, 1, 100_000);
+            pageSize = Math.Clamp(pageSize, 1, 50);
             var result = await _service.SearchAsync(q, page, pageSize);
                 if (!result.Success) return Problem(result.Message);
             // Return plain object relying on HTTP status codes
@@ -103,7 +104,7 @@ namespace KeyTickets.Api.Controllers
         /// <response code="401">Token de acesso n�o fornecido ou inv�lido</response>
         /// <response code="404">Categoria n�o encontrada</response>
         /// <response code="500">Erro interno do servidor</response>
-        [Authorize]
+        [Authorize(Roles = "admin")]
         [HttpPut("{id:guid}")]
         [ProducesResponseType(typeof(TicketCategoryResponse), 200)]
         [ProducesResponseType(typeof(ValidationProblemDetails), 400)]

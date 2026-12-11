@@ -28,7 +28,7 @@ flowchart LR
 Backend (`/backend`):
 - .NET 11, ASP.NET Core Web API, Entity Framework Core, Npgsql (PostgreSQL 18)
 - FluentValidation, Mapster, Serilog (with CorrelationId), and Swashbuckle OpenAPI/Swagger
-- xUnit security, storage, repository, and domain regression test suite (36 tests)
+- xUnit security, storage, repository, and domain regression test suite (44 tests)
 
 Frontend (`/frontend`):
 - React 19, TypeScript, Vite 8, and Tailwind CSS 4
