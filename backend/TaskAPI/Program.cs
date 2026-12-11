@@ -39,7 +39,7 @@ builder.Host.UseSerilog((context, services, configuration) =>
         .Enrich.WithCorrelationId()
         .Enrich.WithEnvironmentName()
         .Enrich.WithMachineName()
-        .Enrich.WithProperty("ApplicationName", "TaskAPI")
+        .Enrich.WithProperty("ApplicationName", "KeyTicketsAPI")
         .Enrich.WithProperty("ApplicationVersion", "1.0.0");
 
     // Configuração do Google Cloud Logging apenas em produção
@@ -47,9 +47,9 @@ builder.Host.UseSerilog((context, services, configuration) =>
     {
         configuration.WriteTo.GoogleCloudLogging(new GoogleCloudLoggingSinkOptions(
             projectId: context.Configuration["GoogleCloud:ProjectId"] ?? "your-gcp-project-id",
-            logName: "task-api-logs",
+            logName: "keytickets-api-logs",
             resourceType: "gae_app",
-            serviceName: "task-api",
+            serviceName: "keytickets-api",
             serviceVersion: "1.0.0"
         ));
     }
@@ -185,13 +185,13 @@ builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "API de Gerenciamento de Tarefas",
+        Title = "KeyTickets API",
         Version = "v1.0",
-        Description = "API para gerenciamento de tickets/tarefas com sistema de autenticação JWT",
+        Description = "Enterprise helpdesk and ticket management REST API with JWT authentication, RBAC, audit history, and attachment storage.",
         Contact = new OpenApiContact
         {
-            Name = "Equipe de Desenvolvimento",
-            Email = "dev@taskapi.com"
+            Name = "Vitor Nunes",
+            Url = new Uri("https://github.com/VitorNunes320/keytickets")
         }
     });
 
@@ -202,9 +202,9 @@ builder.Services.AddSwaggerGen(c =>
         Scheme = "Bearer",
         BearerFormat = "JWT",
         In = ParameterLocation.Header,
-        Description = "Cabeçalho de autorização JWT usando o esquema Bearer.\r\n\r\n" +
-                     "Digite 'Bearer' seguido de um espaço e depois seu token no campo abaixo.\r\n\r\n" +
-                     "Exemplo: \"Bearer 12345abcdef\""
+        Description = "JWT Authorization header using the Bearer scheme.\r\n\r\n" +
+                     "Enter 'Bearer' followed by a space and your access token.\r\n\r\n" +
+                     "Example: \"Bearer 12345abcdef\""
     });
 
     c.AddSecurityRequirement(document => new OpenApiSecurityRequirement

@@ -29,8 +29,8 @@ public class TicketRepositoryTests
         ctx.Tickets.Add(t);
         await ctx.SaveChangesAsync();
     var all = ctx.Tickets.ToList();
-    Assert.Equal(1, all.Count);
-    Assert.Equal("TCK-ABCDE", all[0].Code);
+    var single = Assert.Single(all);
+    Assert.Equal("TCK-ABCDE", single.Code);
         var repo = new TicketRepository(ctx);
         // Use existence check (case-sensitive) then case-insensitive variant
         var existsUpper = await repo.ExistsWithCodeAsync("TCK-ABCDE");
