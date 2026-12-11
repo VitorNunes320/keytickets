@@ -1,15 +1,15 @@
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY global.json ./
-COPY TaskAPI/TaskAPI.csproj TaskAPI/
+COPY KeyTickets.Api/KeyTickets.Api.csproj KeyTickets.Api/
 COPY AppService/AppService.csproj AppService/
 COPY CrossCutting/CrossCutting.csproj CrossCutting/
 COPY Data/Data.csproj Data/
 COPY Domain/Domain.csproj Domain/
 COPY Repository/Repository.csproj Repository/
-RUN dotnet restore TaskAPI/TaskAPI.csproj
+RUN dotnet restore KeyTickets.Api/KeyTickets.Api.csproj
 COPY . .
-RUN dotnet publish TaskAPI/TaskAPI.csproj -c Release -o /app/publish --no-restore /p:UseAppHost=false
+RUN dotnet publish KeyTickets.Api/KeyTickets.Api.csproj -c Release -o /app/publish --no-restore /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine AS final
 WORKDIR /app
@@ -19,4 +19,4 @@ COPY --from=build /app/publish .
 USER $APP_UID
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 CMD curl -fsS http://127.0.0.1:8080/healthz || exit 1
-ENTRYPOINT ["dotnet", "TaskAPI.dll"]
+ENTRYPOINT ["dotnet", "KeyTickets.Api.dll"]

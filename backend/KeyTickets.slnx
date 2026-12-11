@@ -1,6 +1,6 @@
 <Solution>
   <Folder Name="/1 - Api/">
-    <Project Path="TaskAPI/TaskAPI.csproj" />
+    <Project Path="KeyTickets.Api/KeyTickets.Api.csproj" />
   </Folder>
   <Folder Name="/2 - AppService/">
     <Project Path="AppService/AppService.csproj" />

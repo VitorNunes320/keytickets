@@ -4,7 +4,7 @@ services:
   api:
     build:
       context: ./backend
-      dockerfile: TaskAPI/Dockerfile
+      dockerfile: KeyTickets.Api/Dockerfile
     restart: unless-stopped
     environment:
       ASPNETCORE_ENVIRONMENT: Production

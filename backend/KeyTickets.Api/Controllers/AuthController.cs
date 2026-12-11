@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
-namespace TaskAPI.Controllers;
+namespace KeyTickets.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

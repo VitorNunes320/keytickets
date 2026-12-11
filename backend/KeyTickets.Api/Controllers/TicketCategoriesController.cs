@@ -6,7 +6,7 @@ using AppService.DTOs.Tickets;
 using System;
 using AppService.DTOs.Common;
 
-namespace TaskAPI.Controllers
+namespace KeyTickets.Api.Controllers
 {
     /// <summary>
     /// Controlador respons�vel pelo gerenciamento de categorias de tickets

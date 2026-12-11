@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using AppService.DTOs.Tickets;
 
-namespace TaskAPI.Controllers
+namespace KeyTickets.Api.Controllers
 {
     /// <summary>
     /// Controlador respons�vel pelo gerenciamento de tickets/tarefas

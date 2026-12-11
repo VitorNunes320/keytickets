@@ -6,7 +6,7 @@ using Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace TaskAPI.Controllers
+namespace KeyTickets.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]

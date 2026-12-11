@@ -4,7 +4,7 @@ using AppService.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace TaskAPI.Controllers
+namespace KeyTickets.Api.Controllers
 {
     /// <summary>
     /// Controller for users/accounts listing (used for assignment autocomplete etc.).

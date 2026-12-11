@@ -44,7 +44,7 @@ Infrastructure and CI:
 ```text
 keytickets/
 |-- backend/
-|   |-- TaskAPI/         # ASP.NET Core host, controllers, filters, Dockerfile
+|   |-- KeyTickets.Api/         # ASP.NET Core host, controllers, filters, Dockerfile
 |   |-- AppService/      # Application services, DTOs, Mapster profiles
 |   |-- Domain/          # Entities, enums, domain rules
 |   |-- Data/            # EF Core DbContext, entity maps, migrations, seeds
@@ -91,16 +91,16 @@ Configure user secrets in `backend/`:
 
 ```bash
 cd backend
-dotnet user-secrets set "ConnectionStrings:Database" "Host=localhost;Port=5432;Database=keytickets;Username=keytickets;Password=YOUR_PASSWORD" --project TaskAPI
-dotnet user-secrets set "Jwt:Key" "REPLACE_WITH_AT_LEAST_32_BYTE_SECRET" --project TaskAPI
-dotnet user-secrets set "Jwt:Issuer" "KeyTicketsAPI" --project TaskAPI
-dotnet user-secrets set "Jwt:Audience" "KeyTicketsUser" --project TaskAPI
-dotnet user-secrets set "RootUser:Name" "Admin" --project TaskAPI
-dotnet user-secrets set "RootUser:Email" "admin@example.com" --project TaskAPI
-dotnet user-secrets set "RootUser:Password" "YOUR_ADMIN_PASSWORD" --project TaskAPI
-dotnet user-secrets set "CorsOrigins:0" "http://localhost:8080" --project TaskAPI
+dotnet user-secrets set "ConnectionStrings:Database" "Host=localhost;Port=5432;Database=keytickets;Username=keytickets;Password=YOUR_PASSWORD" --project KeyTickets.Api
+dotnet user-secrets set "Jwt:Key" "REPLACE_WITH_AT_LEAST_32_BYTE_SECRET" --project KeyTickets.Api
+dotnet user-secrets set "Jwt:Issuer" "KeyTicketsAPI" --project KeyTickets.Api
+dotnet user-secrets set "Jwt:Audience" "KeyTicketsUser" --project KeyTickets.Api
+dotnet user-secrets set "RootUser:Name" "Admin" --project KeyTickets.Api
+dotnet user-secrets set "RootUser:Email" "admin@example.com" --project KeyTickets.Api
+dotnet user-secrets set "RootUser:Password" "YOUR_ADMIN_PASSWORD" --project KeyTickets.Api
+dotnet user-secrets set "CorsOrigins:0" "http://localhost:8080" --project KeyTickets.Api
 
-dotnet run --project TaskAPI --launch-profile http
+dotnet run --project KeyTickets.Api --launch-profile http
 ```
 
 - API: `http://localhost:5053/api`

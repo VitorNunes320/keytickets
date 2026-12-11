@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Net.Http.Headers;
 
-namespace TaskAPI.Controllers;
+namespace KeyTickets.Api.Controllers;
 
 [ApiController]
 [Route("api/attachments")]
