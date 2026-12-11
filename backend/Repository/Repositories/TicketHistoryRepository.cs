@@ -48,7 +48,13 @@ namespace Repository.Repositories
             if (to.HasValue)
                 query = query.Where(h => h.CreatedAt <= to.Value);
             if (!string.IsNullOrWhiteSpace(search))
-                query = query.Where(h => h.Description.ToLower().Contains(search.ToLower()));
+            {
+                var term = search.Trim().ToLower();
+                query = query.Where(h =>
+                    h.Description.ToLower().Contains(term) ||
+                    (h.Ticket != null && (h.Ticket.Code.ToLower().Contains(term) || h.Ticket.Title.ToLower().Contains(term))) ||
+                    (h.CreatedByAccount != null && h.CreatedByAccount.Name.ToLower().Contains(term)));
+            }
 
             var total = await query.CountAsync(ct);
 
